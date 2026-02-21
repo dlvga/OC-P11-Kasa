@@ -1,1 +1,52 @@
-//
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  padding: 40px 0;
+
+  @include mobile {
+    padding: 20px 0;
+  }
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    height: 68px;
+
+    @include mobile {
+      height: 47px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 57px;
+
+    @include mobile {
+      gap: 26px;
+    }
+  }
+
+  &__nav-link {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-medium;
+    color: $color-black;
+
+    @include mobile {
+      font-size: $font-size-xs;
+      text-transform: uppercase;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.active {
+  text-decoration: underline;
+}
