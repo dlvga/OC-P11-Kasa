@@ -1,0 +1,27 @@
+@use '../../styles/variables' as *;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.host {
+  display: flex;
+}
+
+.collapsible {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.details {
+  display: flex;
+  width: 582px;
+  height: 52px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: $color-primary;
+  border-radius: $radius-collapse-header;
+}
