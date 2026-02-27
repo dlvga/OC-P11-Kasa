@@ -1,0 +1,48 @@
+@use '../../styles/variables' as *;
+
+.collapse {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  width: 100%;
+  height: 52px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: $color-primary;
+  border: none;
+  border-radius: $radius-collapse-header;
+  cursor: pointer;
+}
+
+.title {
+  color: $color-white;
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+}
+
+.arrow {
+  transition: transform 2s ease-in-out;
+  // L'icône est blanche par défaut (svg blanc sur fond rouge)
+  filter: brightness(0) invert(1);
+}
+
+.arrowOpen {
+  transform: rotate(-180deg);
+}
+
+.content {
+  background-color: $color-light-gray;
+  overflow: hidden;
+  transition: max-height 2s ease-in-out;
+  border-radius: 0 0 $radius-collapse-content $radius-collapse-content;
+}
+
+.inner {
+  padding: 16px 20px;
+  color: $color-primary;
+  font-size: $font-size-sm;
+}
+

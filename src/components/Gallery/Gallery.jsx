@@ -7,25 +7,54 @@ const Gallery = ({pictures}) => {
   
   const [currentPictureIndex, setCurrentPictureIndex] = useState(0);
   
-  if (!pictures) return <div>Pas de photos</div>;
+  if (!pictures || pictures.length === 0) return <div>Pas de photos</div>;
   
   const goToPrevious = () => {
     setCurrentPictureIndex((currentPictureIndex - 1 + pictures.length) % pictures.length);
-  }
+  };
   
   const goToNext = () => {
     setCurrentPictureIndex((currentPictureIndex + 1) % pictures.length);
-  }
+  };
+  
+  const showControls = pictures.length > 1;
   
   return (
     <div className={styles.gallery}>
-      <button onClick={goToPrevious}>
-        <img className={styles.arrowLeft} src={arrowLeft} alt="arrow-left"/>
-      </button>
-      <img className={styles['current-picture']} src={pictures[currentPictureIndex]} alt={`img-accueil`}/>
-      <button onClick={goToNext}>
-        <img className={styles.arrowRight} src={arrowRight} alt="arrow-left"/>
-      </button>
+      {/* Image courante */}
+      <img
+        className={styles.picture}
+        src={pictures[currentPictureIndex]}
+        alt={`Photo ${currentPictureIndex + 1} sur ${pictures.length}`}
+      />
+
+      {/* Flèches — affichées uniquement si plusieurs photos */}
+      {showControls && (
+        <>
+          <button
+            type="button"
+            className={styles.btnPrev}
+            onClick={goToPrevious}
+            aria-label="Photo précédente"
+          >
+            <img src={arrowLeft} alt=""/>
+          </button>
+
+          <button
+            type="button"
+            className={styles.btnNext}
+            onClick={goToNext}
+            aria-label="Photo suivante"
+          >
+            <img src={arrowRight} alt=""/>
+          </button>
+
+          {/* Compteur */}
+          <span className={styles.counter}>
+            {currentPictureIndex + 1} / {pictures.length}
+          </span>
+        </>
+      )}
     </div>
   )
 }

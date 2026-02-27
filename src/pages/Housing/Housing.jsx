@@ -3,15 +3,10 @@ import {getById} from "../../services/housingService.js";
 import Gallery from "../../components/Gallery/Gallery.jsx";
 import styles from './Housing.module.scss';
 import star from '../../assets/icons/star-rating-desktop.svg';
-import arrowDown from '../../assets/icons/arrow-down-desktop.svg';
-import arrowUp from '../../assets/icons/arrow-up-desktop.svg';
 import starInactive from '../../assets/icons/star-rating-inactive-desktop.svg';
-import {useState} from "react";
+import Collapse from "../../components/Collapse/Collapse.jsx";
 
 const Housing = () => {
-  
-  const [isCollapsedDescription, setIsCollapsedDescription] = useState(true);
-  const [isCollapsedEquipments, setIsCollapsedEquipment] = useState(true);
   
   const {id} = useParams();
   
@@ -30,14 +25,6 @@ const Housing = () => {
     return stars;
   }
   
-  const toogleCollapseDescription = () => {
-    setIsCollapsedDescription(!isCollapsedDescription);
-  }
-  
-  const toogleCollapseEquipment = () => {
-    setIsCollapsedEquipment(!isCollapsedEquipments);
-  }
-  
   return (
     <div className="container">
       <Gallery
@@ -46,7 +33,7 @@ const Housing = () => {
       <div className={styles.header}>
         <div className={styles.info}>
           <h2>{house.title}</h2>
-          <div>
+          <div className={styles.tags}>
             {
               house.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
@@ -67,32 +54,20 @@ const Housing = () => {
         </div>
       </div>
       <div className={styles.collapsible}>
-        <div className={styles.detailsWrapper}>
-          {isCollapsedDescription &&
-            (<div className={styles.details}>
-                <p>Description</p>
-                <button onClick={toogleCollapseDescription} style={{backgroundColor: '#FF6060', border: 'none'}}><img
-                  src={arrowUp} alt="arrow-up"/></button>
-              </div>
-            )}
-          {!isCollapsedDescription &&
-            (<> <
-              div className={styles.details}>
-                <p>Description</p>
-                <button onClick={toogleCollapseDescription} style={{backgroundColor: '#FF6060', border: 'none'}}><img
-                  src={arrowDown} alt="arrow-down"/></button>
-              </div>
-              <div className={styles.description}>
-                <p>{house.description}</p>
-              </div>
-            </>
-            )}
-        </div>
-        <div className={styles.details}>
-          <p>Equipements</p>
-          <button onClick={toogleCollapseEquipment} style={{backgroundColor: '#FF6060', border: 'none'}}><img
-            src={arrowUp} alt="arrow-up"/></button>
-        </div>
+        <Collapse
+          title="Description"
+         >
+          <p>{house.description}</p>
+          </Collapse>
+        <Collapse
+          title="Equipements"
+         >
+          { <ul>
+            {house.equipments.map((equipment) => (
+              <li key={equipment}>{equipment}</li>
+            ))}
+          </ul>}
+          </Collapse>
       </div>
     </div>
   )

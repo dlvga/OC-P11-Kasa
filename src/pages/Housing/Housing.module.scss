@@ -1,27 +1,137 @@
 @use '../../styles/variables' as *;
 
+// ================================
+// Header : titre + rating côte à côte
+// ================================
+
 .header {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 30px;
+
+  @media (max-width: $breakpoint-mobile) {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+  }
 }
 
+// ================================
+// Bloc info gauche : titre + tags
+// ================================
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h2 {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+
+    @media (max-width: $breakpoint-mobile) {
+      font-size: $font-size-lg;
+    }
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  span {
+    background-color: $color-primary;
+    color: $color-white;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    padding: 4px 16px;
+    border-radius: 10px;
+  }
+}
+
+// ================================
+// Bloc rating droit : host + étoiles
+// ================================
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  flex-shrink: 0;
+
+  @media (max-width: $breakpoint-mobile) {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+}
+
+// Host : nom + avatar côte à côte
 .host {
   display: flex;
+  align-items: center;
+  gap: 12px;
+
+  p {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    text-align: right;
+    max-width: 100px;
+    line-height: 1.3;
+  }
+
+  img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+      width: 48px;
+      height: 48px;
+    }
+  }
 }
+
+// Étoiles
+.stars {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+
+  img {
+    width: 24px;
+    height: 24px;
+
+    @media (max-width: $breakpoint-mobile) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// ================================
+// Collapses : côte à côte → colonne
+// ================================
 
 .collapsible {
   display: flex;
   justify-content: space-between;
-  gap: 50px;
-}
+  gap: 30px;
+  margin-top: 30px;
+  margin-bottom: 50px;
 
-.details {
-  display: flex;
-  width: 582px;
-  height: 52px;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 20px;
-  background-color: $color-primary;
-  border-radius: $radius-collapse-header;
+  @media (max-width: $breakpoint-mobile) {
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+  }
 }
