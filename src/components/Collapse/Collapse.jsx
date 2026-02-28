@@ -1,7 +1,5 @@
-import { useState, useRef, useCallback } from 'react';
-/*import PropTypes from 'prop-types';*/
+import { useState, useRef } from 'react';
 import arrowUp from '../../assets/icons/arrow-up-desktop.svg';
-import useResizeObserver from '../../utils/useResizeObserver.js';
 import styles from './Collapse.module.scss';
 
 const Collapse = ({ title, children }) => {
@@ -9,17 +7,6 @@ const Collapse = ({ title, children }) => {
   const [height, setHeight] = useState(0);
   const [auto, setAuto] = useState(false); // true = max-height: none (après animation d'ouverture)
   const contentRef = useRef(null);
-
-  // Recalcule la hauteur si le contenu change pendant que le collapse est ouvert
-  // (ex: image qui charge, contenu asynchrone, redimensionnement fenêtre)
-  // Désactivé quand auto=true (on laisse le contenu se gérer librement)
-  const handleResize = useCallback(() => {
-    if (contentRef.current) {
-      setHeight(contentRef.current.scrollHeight);
-    }
-  }, []);
-
-  useResizeObserver(contentRef, handleResize, isOpen && !auto);
 
   const toggle = () => {
     const node = contentRef.current;
@@ -31,7 +18,7 @@ const Collapse = ({ title, children }) => {
       setHeight(node.scrollHeight);
       setIsOpen(true);
     } else {
-      // Fermeture : fixer la hauteur actuelle comme point de départ, puis animer vers 0
+      // Fermeture : repasser en px pour que la transition CSS puisse animer vers 0
       setAuto(false);
       setHeight(node.scrollHeight);
       requestAnimationFrame(() => setHeight(0));
@@ -51,7 +38,7 @@ const Collapse = ({ title, children }) => {
         <img
           src={arrowUp}
           alt=""
-          className={`${styles.arrow} ${isOpen ? styles.arrowOpen : ''}`}
+          className={`${styles.arrow} ${isOpen ? styles['arrow-open'] : ''}`}
         />
       </button>
 
@@ -59,22 +46,18 @@ const Collapse = ({ title, children }) => {
         className={styles.content}
         style={{ maxHeight: auto ? 'none' : `${height}px` }}
         onTransitionEnd={() => {
-          // Après l'animation d'ouverture, passer en "auto" pour laisser le contenu évoluer librement
+          // Après l'animation d'ouverture, laisser le navigateur gérer la hauteur librement
+          // (utile en responsive : le contenu peut se recalculer si la fenêtre est redimensionnée)
           if (isOpen) setAuto(true);
         }}
         aria-hidden={!isOpen}
       >
-        <div ref={contentRef} className={styles.inner}>
+        <div ref={contentRef} className={styles['content-inner']}>
           {children}
         </div>
       </div>
     </div>
   );
 };
-
-/*Collapse.propTypes = {
-  title: PropTypes.string.isRequired,
-  children: PropTypes.node.isRequired,
-};*/
 
 export default Collapse;

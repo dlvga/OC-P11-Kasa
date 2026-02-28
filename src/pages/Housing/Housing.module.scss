@@ -1,9 +1,5 @@
 @use '../../styles/variables' as *;
 
-// ================================
-// Header : titre + rating côte à côte
-// ================================
-
 .header {
   display: flex;
   justify-content: space-between;
@@ -17,10 +13,6 @@
     margin-top: 20px;
   }
 }
-
-// ================================
-// Bloc info gauche : titre + tags
-// ================================
 
 .info {
   display: flex;
@@ -53,10 +45,6 @@
   }
 }
 
-// ================================
-// Bloc rating droit : host + étoiles
-// ================================
-
 .rating {
   display: flex;
   flex-direction: column;
@@ -72,7 +60,6 @@
   }
 }
 
-// Host : nom + avatar côte à côte
 .host {
   display: flex;
   align-items: center;
@@ -101,7 +88,6 @@
   }
 }
 
-// Étoiles
 .stars {
   display: flex;
   gap: 6px;
@@ -118,11 +104,7 @@
   }
 }
 
-// ================================
-// Collapses : côte à côte → colonne
-// ================================
-
-.collapsible {
+.collapses {
   display: flex;
   justify-content: space-between;
   gap: 30px;

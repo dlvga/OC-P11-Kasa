@@ -1,4 +1,4 @@
-import {useParams} from 'react-router-dom';
+import {Navigate, useParams} from 'react-router-dom';
 import {getById} from "../../services/housingService.js";
 import Gallery from "../../components/Gallery/Gallery.jsx";
 import styles from './Housing.module.scss';
@@ -10,9 +10,10 @@ const Housing = () => {
   
   const {id} = useParams();
   
-  const house = getById(id);
-  if (!house || house.length === 0) return <h1>Pas de logement trouvé</h1>;
-  console.log(house);
+  const housing = getById(id);
+  if (!housing) {
+    return <Navigate to="/error" replace />;
+  }
   
   const displayStars = (nbStars) => {
     const stars = [];
@@ -28,14 +29,14 @@ const Housing = () => {
   return (
     <div className="container">
       <Gallery
-        pictures={house.pictures}
+        pictures={housing.pictures}
       />
       <div className={styles.header}>
         <div className={styles.info}>
-          <h2>{house.title}</h2>
+          <h2>{housing.title}</h2>
           <div className={styles.tags}>
             {
-              house.tags.map((tag) => (
+              housing.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
               ))
             }
@@ -43,27 +44,27 @@ const Housing = () => {
         </div>
         <div className={styles.rating}>
           <div className={styles.host}>
-            <p>{house.host.name}</p>
-            <img src={house.host.picture} alt={house.host.name}/>
+            <p>{housing.host.name}</p>
+            <img src={housing.host.picture} alt={housing.host.name}/>
           </div>
           <div className={styles.stars}>
             {
-              displayStars(house.rating)
+              displayStars(housing.rating)
             }
           </div>
         </div>
       </div>
-      <div className={styles.collapsible}>
+      <div className={styles.collapses}>
         <Collapse
           title="Description"
          >
-          <p>{house.description}</p>
+          <p>{housing.description}</p>
           </Collapse>
         <Collapse
           title="Equipements"
          >
           { <ul>
-            {house.equipments.map((equipment) => (
+            {housing.equipments.map((equipment) => (
               <li key={equipment}>{equipment}</li>
             ))}
           </ul>}
