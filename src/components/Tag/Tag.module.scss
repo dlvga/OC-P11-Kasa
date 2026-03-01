@@ -1,0 +1,20 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.tag {
+  display: inline-block;
+  background-color: $color-primary;
+  color: $color-white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  padding: 5px 20px;
+  border-radius: $radius-card;
+  text-align: center;
+  min-width: 115px;
+
+  @include mobile {
+    font-size: 10px;
+    padding: 3px 15px;
+    min-width: 84px;
+  }
+}

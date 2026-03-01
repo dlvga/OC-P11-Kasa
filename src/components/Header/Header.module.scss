@@ -2,7 +2,7 @@
 @use '../../styles/mixins' as *;
 
 .header {
-  padding: 40px 0;
+  padding: 40px 0 0;
 
   @include mobile {
     padding: 20px 0;

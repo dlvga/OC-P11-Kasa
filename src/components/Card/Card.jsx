@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import styles from './Card.module.scss';
 
 function Card({ id, title, cover }) {
@@ -14,5 +15,11 @@ function Card({ id, title, cover }) {
     </Link>
   );
 }
+
+Card.propTypes = {
+  id: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  cover: PropTypes.string.isRequired,
+};
 
 export default Card;

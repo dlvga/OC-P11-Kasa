@@ -1,14 +1,14 @@
 import { Outlet } from 'react-router-dom';
 import Header from "../../components/Header/Header.jsx";
 import Footer from "../../components/Footer/Footer.jsx";
-import './MainLayout.scss';
+import styles from './MainLayout.module.scss';
 
 
 const MainLayout = () => {
   return (
-    <div className="main-layout">
+    <div className={styles['main-layout']}>
       <Header />
-      <main className="main-content">
+      <main className={styles['main-content']}>
         <Outlet />
       </main>
       <Footer />

@@ -1,0 +1,21 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.rating {
+  display: flex;
+  gap: 10px;
+
+  @include mobile {
+    gap: 5px;
+  }
+}
+
+.star {
+  width: 30px;
+  height: 30px;
+
+  @include mobile {
+    width: 18px;
+    height: 18px;
+  }
+}

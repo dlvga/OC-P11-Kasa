@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import PropTypes from 'prop-types';
 import arrowUp from '../../assets/icons/arrow-up-desktop.svg';
 import styles from './Collapse.module.scss';
 
@@ -58,6 +59,11 @@ const Collapse = ({ title, children }) => {
       </div>
     </div>
   );
+};
+
+Collapse.propTypes = {
+  title: PropTypes.string.isRequired,
+  children: PropTypes.node.isRequired,
 };
 
 export default Collapse;

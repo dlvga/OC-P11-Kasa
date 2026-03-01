@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import styles from './Banner.module.scss';
 
 function Banner({ image, title, overlay = true }) {
@@ -15,5 +16,11 @@ function Banner({ image, title, overlay = true }) {
     </div>
   );
 }
+
+Banner.propTypes = {
+  image: PropTypes.string,
+  title: PropTypes.string,
+  overlay: PropTypes.bool,
+};
 
 export default Banner;

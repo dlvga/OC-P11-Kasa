@@ -1,18 +1,11 @@
 @use './variables' as *;
-
-// ==========================
-// Reset CSS
-// ==========================
+@use './mixins' as *;
 
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
-// ==========================
-// Global Styles
-// ==========================
 
 body {
   font-family: $font-family-main;
@@ -32,16 +25,12 @@ ul, ol {
   list-style: none;
 }
 
-// ==========================
-// Container
-// ==========================
-
 .container {
   max-width: $container-max-width;
   margin: 0 auto;
   padding: 0 20px;
 
-  @media (max-width: $breakpoint-mobile) {
+  @include mobile {
     padding: 0 20px;
   }
 }

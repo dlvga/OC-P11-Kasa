@@ -1,4 +1,5 @@
 @use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
 
 .gallery {
   position: relative;
@@ -7,7 +8,7 @@
   border-radius: $radius-gallery;
   overflow: hidden;
 
-  @media (max-width: $breakpoint-mobile) {
+  @include mobile {
     height: $gallery-height-mobile;
     border-radius: 10px;
   }
@@ -40,7 +41,7 @@
     height: 48px;
     filter: brightness(0) invert(1); // rendre les flèches blanches
 
-    @media (max-width: $breakpoint-mobile) {
+    @include mobile {
       width: 24px;
       height: 24px;
     }
@@ -50,7 +51,7 @@
 .btnPrev {
   left: 24px;
 
-  @media (max-width: $breakpoint-mobile) {
+  @include mobile {
     left: 12px;
   }
 }
@@ -58,7 +59,7 @@
 .btnNext {
   right: 24px;
 
-  @media (max-width: $breakpoint-mobile) {
+  @include mobile {
     right: 12px;
   }
 }
@@ -73,7 +74,7 @@
   font-size: $font-size-base;
   font-weight: $font-weight-bold;
 
-  @media (max-width: $breakpoint-mobile) {
+  @include mobile {
     font-size: $font-size-xs;
     bottom: 12px;
   }
