@@ -1,0 +1,26 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.about {
+  padding: 40px 0;
+
+  @include mobile {
+    padding: 20px 0;
+  }
+}
+
+.collapses-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.collapses {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 1023px;
+
+  @include mobile {
+    gap: 20px;
+  }
+}

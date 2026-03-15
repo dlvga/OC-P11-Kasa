@@ -2,7 +2,7 @@ import Banner from '../../components/Banner/Banner';
 import Card from '../../components/Card/Card';
 import styles from './Home.module.scss';
 import {getAll} from "../../services/housingService.js";
-import BANNER_IMAGE from '../../assets/images/banner.svg';
+import BANNER_IMAGE from '../../assets/images/banner-home.svg';
 
 function Home() {
   

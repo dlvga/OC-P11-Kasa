@@ -1,0 +1,51 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.error {
+  padding: 139px 0 159px;
+  text-align: center;
+
+  @include mobile {
+    padding: 195px 0 226px;
+  }
+}
+
+.code {
+  font-size: 288px;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  margin-bottom: 66px;
+
+  @include mobile {
+    font-size: 96px;
+    margin-bottom: 11px;
+  }
+}
+
+.message {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+  color: $color-primary;
+  margin-bottom: 182px;
+
+  @include mobile {
+    font-size: $font-size-base;
+    margin-bottom: 133px;
+    padding: 0 58px;
+  }
+}
+
+.link {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-black;
+  text-decoration: underline;
+
+  @media (max-width: $breakpoint-mobile) {
+    font-size: $font-size-sm;
+  }
+}
+
+.link:hover {
+  opacity: 0.8;
+}

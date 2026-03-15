@@ -16,7 +16,7 @@ function Header() {
         <div className={styles['header__content']}>
           <img src={logo} alt="Kasa" className={styles['header__logo']} />
           <nav className={styles['header__nav']}>
-            <NavLink to="/" className={getLinkClass}>
+            <NavLink to="/" className={styles['header__nav-link']}>
               Accueil
             </NavLink>
             <NavLink to="/about" className={getLinkClass}>

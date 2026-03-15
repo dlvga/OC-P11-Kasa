@@ -1,8 +1,14 @@
+@use '../../styles/mixins' as *;
+
 .main-layout {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  gap: 50px;
+  gap: 20px;
+
+  @include mobile {
+    gap: 16px;
+  }
 }
 
 .main-content {
